@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+.sidebar-scroll {
+    scrollbar-color: rgb(71 85 105 / 0.5) transparent;
+    scrollbar-width: thin;
+}

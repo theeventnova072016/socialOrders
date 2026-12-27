@@ -1,0 +1,15 @@
+<div class="mx-auto max-w-3xl space-y-6">
+    <div><a href="{{ route('customers.index') }}" wire:navigate class="text-sm font-medium text-indigo-700 hover:underline">← Customers</a><h1 class="mt-3 text-2xl font-semibold tracking-tight">{{ $customer ? 'Edit customer' : 'Add customer' }}</h1><p class="mt-1 text-sm text-slate-500">Use a Pakistani mobile number. A matching number will point you to the existing customer.</p></div>
+    <form wire:submit="save" class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="grid gap-5 sm:grid-cols-2">
+            <label class="grid gap-1.5 text-sm font-medium">Customer name<input wire:model="name" autocomplete="name" class="rounded-lg border-slate-300"><x-input-error :messages="$errors->get('name')" /></label>
+            <label class="grid gap-1.5 text-sm font-medium">Phone number<input wire:model="phone" type="tel" placeholder="03001234567" class="rounded-lg border-slate-300"><x-input-error :messages="$errors->get('phone')" />@if ($duplicateCustomerId)<a href="{{ route('customers.show', $duplicateCustomerId) }}" wire:navigate class="text-sm font-semibold text-indigo-700 hover:underline">Review existing customer</a>@endif</label>
+            <label class="grid gap-1.5 text-sm font-medium">WhatsApp number <span class="font-normal text-slate-500">(optional)</span><input wire:model="whatsapp_number" type="tel" placeholder="Defaults to phone number" class="rounded-lg border-slate-300"><x-input-error :messages="$errors->get('whatsapp_number')" /></label>
+            <label class="grid gap-1.5 text-sm font-medium">Email <span class="font-normal text-slate-500">(optional)</span><input wire:model="email" type="email" class="rounded-lg border-slate-300"><x-input-error :messages="$errors->get('email')" /></label>
+            <label class="grid gap-1.5 text-sm font-medium">City<input wire:model="city" class="rounded-lg border-slate-300"><x-input-error :messages="$errors->get('city')" /></label>
+            <label class="grid gap-1.5 text-sm font-medium sm:col-span-2">Delivery address<textarea wire:model="address" rows="3" class="rounded-lg border-slate-300"></textarea><x-input-error :messages="$errors->get('address')" /></label>
+            <label class="grid gap-1.5 text-sm font-medium sm:col-span-2">Notes <span class="font-normal text-slate-500">(optional)</span><textarea wire:model="notes" rows="3" class="rounded-lg border-slate-300"></textarea><x-input-error :messages="$errors->get('notes')" /></label>
+        </div>
+        <div class="flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-5 sm:flex-row"><a href="{{ route('customers.index') }}" wire:navigate class="rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-semibold text-slate-700">Cancel</a><button wire:loading.attr="disabled" class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"><span wire:loading.remove>Save customer</span><span wire:loading>Saving…</span></button></div>
+    </form>
+</div>

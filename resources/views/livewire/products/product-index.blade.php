@@ -1,0 +1,15 @@
+<div class="space-y-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm font-medium text-indigo-700">Catalogue and stock</p><h1 class="mt-1 text-2xl font-semibold tracking-tight">Products</h1></div><a href="{{ route('products.create') }}" wire:navigate class="rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-indigo-500">Add product</a></div>
+    <label class="grid max-w-xl gap-1 text-xs font-semibold text-slate-600">Search product name or SKU<input wire:model.live.debounce.300ms="search" type="search" placeholder="Search the catalogue" class="rounded-lg border-slate-300 text-sm"></label>
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        @forelse ($products as $product)
+            <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                @if ($product->image)<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->image) }}" alt="{{ $product->name }}" class="h-44 w-full object-cover">@else<div class="grid h-36 place-items-center bg-gradient-to-br from-indigo-50 to-slate-100 text-sm font-medium text-slate-400">No product image</div>@endif
+                <div class="space-y-4 p-5"><div class="flex items-start justify-between gap-3"><div><h2 class="font-semibold">{{ $product->name }}</h2><p class="mt-1 text-xs text-slate-500">SKU {{ $product->sku }} @if ($product->category)· {{ $product->category }}@endif</p></div><span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $product->status === 'active' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600' }}">{{ ucfirst($product->status) }}</span></div><p class="text-lg font-semibold">{{ \App\Support\Money::format((string) $product->base_price) }}</p><div class="space-y-2 border-t border-slate-100 pt-3">@forelse ($product->variants as $variant)<div class="flex items-center justify-between gap-3 text-sm"><span class="text-slate-700">{{ $variant->label() }} <span class="text-xs text-slate-400">{{ $variant->sku }}</span></span><span class="text-slate-500">{{ $variant->stock_quantity }} in stock</span></div>@empty<p class="text-sm text-slate-500">No variants</p>@endforelse</div><div class="flex items-center justify-between border-t border-slate-100 pt-3"><a href="{{ route('products.edit', $product) }}" wire:navigate class="text-sm font-semibold text-indigo-700 hover:underline">Edit product</a><button wire:click="deactivate({{ $product->id }})" wire:confirm="Deactivate or remove this product? Existing order history will be kept." class="text-sm font-medium text-rose-700 hover:underline">Deactivate</button></div></div>
+            </article>
+        @empty
+            <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center md:col-span-2 xl:col-span-3"><h2 class="font-semibold">No products yet</h2><p class="mt-1 text-sm text-slate-500">Add products and size/color variants before creating orders.</p></div>
+        @endforelse
+    </div>
+    {{ $products->links() }}
+</div>
