@@ -49,7 +49,7 @@ return new class extends Migration
             $table->unsignedInteger('unread_count')->default(0);
             $table->timestamp('last_message_at')->nullable();
             $table->timestamps();
-            $table->unique(['integration_connection_id', 'external_conversation_id']);
+            $table->unique(['integration_connection_id', 'external_conversation_id'], 'conversations_connection_external_unique');
             $table->index(['business_id', 'status', 'last_message_at']);
             $table->index(['business_id', 'assigned_user_id', 'status']);
         });
@@ -67,7 +67,7 @@ return new class extends Migration
             $table->timestamp('occurred_at')->nullable();
             $table->timestamps();
             $table->unique(['conversation_id', 'external_message_id']);
-            $table->index(['business_id', 'conversation_id', 'occurred_at']);
+            $table->index(['business_id', 'conversation_id', 'occurred_at'], 'conversation_messages_timeline_index');
         });
 
         Schema::create('conversation_notes', function (Blueprint $table): void {
